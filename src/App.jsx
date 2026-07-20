@@ -1,35 +1,3 @@
-// import { BrowserRouter, Routes, Route } from "react-router-dom";
-// import Sidebar from "./components/Sidebar";
-// import Topbar from "./components/Topbar";
-
-// import Dashboard from "./pages/Dashboard";
-// import Customers from "./pages/Customers";
-// import Transactions from "./pages/Transactions";
-// import Compliance from "./pages/Compliance";
-
-// export default function App() {
-// 	return (
-// 		<BrowserRouter>
-// 			<div className='flex min-h-screen bg-slate-950 text-slate-100'>
-// 				<Sidebar />
-
-// 				<div className='flex-1 flex flex-col'>
-// 					<Topbar />
-
-// 					<main className='p-4 md:p-6'>
-// 						<Routes>
-// 							<Route path='/' element={<Dashboard />} />
-// 							<Route path='/customers' element={<Customers />} />
-// 							<Route path='/transactions' element={<Transactions />} />
-// 							<Route path='/compliance' element={<Compliance />} />
-// 						</Routes>
-// 					</main>
-// 				</div>
-// 			</div>
-// 		</BrowserRouter>
-// 	);
-// }
-
 import { useState } from "react";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { Menu } from "lucide-react"; // Hamburger Icon
