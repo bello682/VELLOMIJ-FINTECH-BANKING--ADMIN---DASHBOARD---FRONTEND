@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
-import { Menu } from "lucide-react"; // Hamburger Icon
+import { useSelector } from "react-redux";
+import { selectIsAuthenticated } from "./store/slices/Authslice ";
+import { ToastProvider } from "./components/Toast ";
 import Sidebar from "./components/Sidebar";
 import Topbar from "./components/Topbar";
 import Dashboard from "./pages/Dashboard";
@@ -8,65 +10,117 @@ import Customers from "./pages/Customers";
 import Transactions from "./pages/Transactions";
 import Compliance from "./pages/Compliance";
 import Support from "./pages/Support";
-import Login from "./pages/login";
+import Login from "./pages/auth/login";
+import ForgotPassword from "./pages/auth/Forgotpassword ";
+import VerifyOTP from "./pages/auth/VerifyOTP ";
+import ResetPassword from "./pages/auth/ResetPassword ";
+import Register from "./pages/auth/Register";
 
-export default function App() {
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
+// ── Protected Route wrapper ──────────────────────────────────────
+function ProtectedRoute({ children }) {
+  const isAuthenticated = useSelector(selectIsAuthenticated);
+  if (!isAuthenticated) return <Navigate to="/login" replace />;
+  return children;
+}
+
+// ── Auth Route wrapper (redirect if already logged in) ───────────
+function AuthRoute({ children }) {
+  const isAuthenticated = useSelector(selectIsAuthenticated);
+  if (isAuthenticated) return <Navigate to="/" replace />;
+  return children;
+}
+
+// ── Main Layout ───────────────────────────────────────────────────
+function AppLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   return (
+    <div
+      className="flex min-h-screen"
+      style={{ background: "var(--bg-primary)" }}
+    >
+      <Sidebar
+        isOpen={sidebarOpen}
+        toggleSidebar={() => setSidebarOpen((o) => !o)}
+      />
+      <div className="flex-1 flex flex-col min-w-0">
+        <Topbar onMenuClick={() => setSidebarOpen(true)} />
+        <main className="flex-1 p-4 md:p-6 lg:p-8 max-w-7xl mx-auto w-full">
+          <div className="page-enter">
+            <Routes>
+              <Route path="/" element={<Dashboard />} />
+              <Route path="/customers" element={<Customers />} />
+              <Route path="/transactions" element={<Transactions />} />
+              <Route path="/compliance" element={<Compliance />} />
+              <Route path="/support" element={<Support />} />
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </div>
+        </main>
+      </div>
+    </div>
+  );
+}
+
+// ── Root ──────────────────────────────────────────────────────────
+export default function App() {
+  return (
     <BrowserRouter>
-      {/* 1. If NOT logged in, ONLY show the Login Screen */}
-      {!isAuthenticated ? (
+      <ToastProvider>
         <Routes>
+          {/* Auth pages */}
           <Route
             path="/login"
-            element={<Login onLogin={() => setIsAuthenticated(true)} />}
+            element={
+              <AuthRoute>
+                <Login />
+              </AuthRoute>
+            }
           />
-          <Route path="*" element={<Navigate to="/login" />} />
+          <Route
+            path="/register"
+            element={
+              <AuthRoute>
+                <Register />
+              </AuthRoute>
+            }
+          />
+          <Route
+            path="/forgot-password"
+            element={
+              <AuthRoute>
+                <ForgotPassword />
+              </AuthRoute>
+            }
+          />
+          <Route
+            path="/verify-otp"
+            element={
+              <AuthRoute>
+                <VerifyOTP />
+              </AuthRoute>
+            }
+          />
+          <Route
+            path="/reset-password"
+            element={
+              <AuthRoute>
+                <ResetPassword />
+              </AuthRoute>
+            }
+          />
+
+          {/* Protected app */}
+          <Route
+            path="/*"
+            element={
+              <ProtectedRoute>
+                <AppLayout />
+              </ProtectedRoute>
+            }
+          />
         </Routes>
-      ) : (
-        /* 2. If logged in, show your BEAUTIFUL layout exactly as you have it */
-        <div className="flex min-h-screen bg-slate-950 text-slate-100 font-sans">
-          <Sidebar
-            isOpen={sidebarOpen}
-            toggleSidebar={() => setSidebarOpen(!sidebarOpen)}
-          />
-
-          <div className="flex-1 flex flex-col">
-            <header className="h-16 border-b border-white/5 flex items-center justify-between px-6 sticky top-0 bg-slate-950/80 backdrop-blur-md z-30">
-              <button
-                onClick={() => setSidebarOpen(true)}
-                className="md:hidden p-2 hover:bg-slate-800 rounded-lg"
-              >
-                <Menu size={24} />
-              </button>
-
-              <div className="hidden md:block font-bold text-slate-400">
-                Control Panel
-              </div>
-
-              <div className="flex items-center gap-4">
-                <div className="text-right hidden sm:block">
-                  <p className="text-xs font-bold">Admin Account</p>
-                  <p className="text-[10px] text-emerald-500">Connected</p>
-                </div>
-                <div className="w-9 h-9 rounded-full bg-emerald-500 border-2 border-slate-900 shadow-lg shadow-emerald-500/20" />
-              </div>
-            </header>
-
-            <main className="p-6 max-w-7xl mx-auto w-full">
-              <Routes>
-                <Route path="/" element={<Dashboard />} />
-                <Route path="/customers" element={<Customers />} />
-                <Route path="/transactions" element={<Transactions />} />
-                <Route path="/compliance" element={<Compliance />} />
-                <Route path="/support" element={<Support />} />
-              </Routes>
-            </main>
-          </div>
-        </div>
-      )}
+      </ToastProvider>
     </BrowserRouter>
   );
 }

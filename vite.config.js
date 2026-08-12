@@ -1,7 +1,17 @@
-
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
 export default defineConfig({
-  plugins: [react()]
+  plugins: [react()],
+  server: {
+    port: 5173,
+    // Proxy API calls in dev so you avoid CORS issues during development
+    proxy: {
+      "/Api_Url": {
+        target: "http://localhost:8006",
+        changeOrigin: true,
+        secure: false,
+      },
+    },
+  },
 });

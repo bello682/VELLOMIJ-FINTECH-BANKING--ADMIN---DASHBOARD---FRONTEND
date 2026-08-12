@@ -1,4 +1,199 @@
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* ── Theme CSS Variables ─────────────────────────────────── */
+:root {
+  /* Light mode */
+  --bg-primary: #f8fafc;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #f1f5f9;
+  --bg-card: #ffffff;
+  --border: rgba(15, 23, 42, 0.08);
+  --text-primary: #0f172a;
+  --text-muted: #64748b;
+  --text-hint: #94a3b8;
+  --sidebar-bg: #ffffff;
+  --topbar-bg: rgba(248, 250, 252, 0.85);
+}
+
+.dark {
+  --bg-primary: #0a0f1e;
+  --bg-secondary: #0f1629;
+  --bg-tertiary: #151d35;
+  --bg-card: #0f1629;
+  --border: rgba(255, 255, 255, 0.06);
+  --text-primary: #f1f5f9;
+  --text-muted: #94a3b8;
+  --text-hint: #475569;
+  --sidebar-bg: #0a0f1e;
+  --topbar-bg: rgba(10, 15, 30, 0.85);
+}
+
+/* ── Base ────────────────────────────────────────────────── */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Inter", system-ui, sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease;
+}
+
+/* ── Scrollbar ───────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(109, 40, 217, 0.4);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(109, 40, 217, 0.7);
+}
+
+/* ── Utility Classes ─────────────────────────────────────── */
+@layer components {
+  /* Cards */
+  .card {
+    @apply bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl;
+    transition:
+      border-color 0.2s,
+      box-shadow 0.2s;
+  }
+  .card:hover {
+    border-color: rgba(109, 40, 217, 0.2);
+  }
+
+  /* Inputs */
+  .input-base {
+    @apply w-full px-4 py-3 rounded-xl text-sm outline-none transition-all duration-200;
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+  }
+  .input-base::placeholder {
+    color: var(--text-hint);
+  }
+  .input-base:focus {
+    border-color: rgba(109, 40, 217, 0.5);
+    box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.1);
+  }
+
+  /* Buttons */
+  .btn-primary {
+    @apply flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 active:scale-[0.97];
+    background: linear-gradient(135deg, #6d28d9 0%, #4c1d95 100%);
+    color: #fff;
+    box-shadow: 0 0 20px rgba(109, 40, 217, 0.3);
+  }
+  .btn-primary:hover {
+    box-shadow: 0 0 30px rgba(109, 40, 217, 0.5);
+    filter: brightness(1.1);
+  }
+
+  .btn-secondary {
+    @apply flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 active:scale-[0.97];
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+  }
+  .btn-secondary:hover {
+    border-color: rgba(109, 40, 217, 0.3);
+  }
+
+  .btn-danger {
+    @apply flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 active:scale-[0.97];
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.2);
+    color: #ef4444;
+  }
+  .btn-danger:hover {
+    background: rgba(239, 68, 68, 0.2);
+  }
+
+  /* Badges */
+  .badge {
+    @apply inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold uppercase tracking-wide;
+  }
+  .badge-success {
+    @apply badge bg-emerald-500/10 text-emerald-400;
+  }
+  .badge-warning {
+    @apply badge bg-amber-500/10  text-amber-400;
+  }
+  .badge-danger {
+    @apply badge bg-red-500/10    text-red-400;
+  }
+  .badge-info {
+    @apply badge bg-brand-600/10  text-brand-400;
+  }
+  .badge-neutral {
+    @apply badge;
+    background: var(--bg-tertiary);
+    color: var(--text-muted);
+  }
+
+  /* Tables */
+  .table-row {
+    @apply transition-colors duration-150 cursor-default;
+  }
+  .table-row:hover {
+    background: rgba(109, 40, 217, 0.04);
+  }
+
+  /* Mono text for financial data */
+  .mono {
+    @apply font-mono tracking-tight;
+  }
+}
+
+/* ── Glassmorphism surface ───────────────────────────────── */
+.glass {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.dark .glass {
+  background: rgba(10, 15, 30, 0.6);
+}
+
+/* ── Page transitions ────────────────────────────────────── */
+.page-enter {
+  animation: fadeUp 0.35s ease-out both;
+}
+
+/* ── Recharts tooltip override ───────────────────────────── */
+.recharts-tooltip-wrapper .recharts-default-tooltip {
+  background: var(--bg-secondary) !important;
+  border-color: var(--border) !important;
+  border-radius: 12px !important;
+}
+
+/* ── Reduced motion ──────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
